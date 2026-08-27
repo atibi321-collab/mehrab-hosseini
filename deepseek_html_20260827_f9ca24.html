@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>ماجراجویی در سرزمین ضرب</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #f9f3e8 0%, #ffe9d6 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+        /* fallback font */
+        @font-face {
+            font-family: 'Vazir';
+            src: local('Vazir'), local('Tahoma');
+            unicode-range: U+0600-U+06FF;
+        }
+
+        .app-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.06);
+            padding: 24px 20px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid #fff5e8;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none;
+            animation: fadeSlide 0.4s ease forwards;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1,
+        h2,
+        h3,
+        p,
+        button,
+        div {
+            font-family: inherit;
+        }
+        .title-main {
+            font-size: clamp(2rem, 7vw, 3.4rem);
+            font-weight: 900;
+            color: #4a2c1b;
+            text-shadow: 4px 4px 0 #fbd5a0, 6px 6px 0 rgba(0, 0, 0, 0.05);
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+        .title-main .highlight {
+            color: #d45a2e;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #6b4f3a;
+            font-weight: 500;
+            margin-top: -4px;
+            margin-bottom: 24px;
+            background: rgba(255, 215, 175, 0.3);
+            display: inline-block;
+            padding: 4px 28px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 80px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.12), 0 6px 20px rgba(0, 0, 0, 0.08);
+            touch-action: manipulation;
+            user-select: none;
+            min-height: 64px;
+            min-width: 120px;
+            letter-spacing: 0.5px;
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.10);
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, #f5a623, #e08e1a);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #fbb03b, #e08e1a);
+        }
+        .btn-blue {
+            background: linear-gradient(145deg, #4a90d9, #357abd);
+        }
+        .btn-blue:hover {
+            background: linear-gradient(145deg, #5fa0e8, #357abd);
+        }
+        .btn-green {
+            background: linear-gradient(145deg, #4caf84, #3a9a70);
+        }
+        .btn-green:hover {
+            background: linear-gradient(145deg, #5fc498, #3a9a70);
+        }
+        .btn-orange {
+            background: linear-gradient(145deg, #f5a623, #d98e1a);
+        }
+        .btn-orange:hover {
+            background: linear-gradient(145deg, #ffb840, #d98e1a);
+        }
+        .btn-gold {
+            background: linear-gradient(145deg, #f7c948, #e5b33a);
+            color: #3d2b1a;
+            box-shadow: 0 8px 0 #b8922a, 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(145deg, #ffd85a, #e5b33a);
+        }
+        .btn-pink {
+            background: linear-gradient(145deg, #e8739a, #d45a7a);
+        }
+        .btn-pink:hover {
+            background: linear-gradient(145deg, #f088aa, #d45a7a);
+        }
+        .btn-purple {
+            background: linear-gradient(145deg, #9b6bcc, #7f4faf);
+        }
+        .btn-purple:hover {
+            background: linear-gradient(145deg, #b080dd, #7f4faf);
+        }
+        .btn-sm {
+            padding: 10px 22px;
+            font-size: clamp(1rem, 2.2vw, 1.3rem);
+            min-height: 48px;
+            min-width: 80px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+        .btn-back {
+            background: rgba(200, 180, 165, 0.5);
+            color: #4a3525;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.06);
+            min-height: 48px;
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+        .btn-back:hover {
+            background: rgba(200, 180, 165, 0.8);
+        }
+
+        /* ===== HOME GRID ===== */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .home-card {
+            background: #fffaf5;
+            border-radius: 40px;
+            padding: 24px 12px 20px;
+            text-align: center;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid #f0e3d8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .home-card:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.06);
+        }
+        .home-card .emoji-big {
+            font-size: clamp(3rem, 10vw, 4.8rem);
+            line-height: 1.1;
+        }
+        .home-card .label {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            font-weight: 800;
+            color: #3d2b1a;
+        }
+        .home-card .sub-label {
+            font-size: 0.85rem;
+            color: #8a7562;
+            font-weight: 500;
+        }
+        .card-blue .label {
+            color: #2b6cb0;
+        }
+        .card-green .label {
+            color: #2a8e6a;
+        }
+        .card-orange .label {
+            color: #c47a1a;
+        }
+        .card-gold .label {
+            color: #a67c1a;
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 12px;
+            margin: 16px 0 20px;
+        }
+        .edu-card {
+            background: #fffbf7;
+            border-radius: 24px;
+            padding: 14px 6px;
+            text-align: center;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+            border: 2px solid #f5e8dd;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: clamp(1rem, 2.2vw, 1.4rem);
+            font-weight: 600;
+            color: #3d2b1a;
+        }
+        .edu-card:active {
+            transform: scale(0.95);
+        }
+        .edu-card .eq {
+            font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+        }
+        .edu-card .ans {
+            color: #d45a2e;
+            font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+        }
+        .edu-card .hint {
+            font-size: 0.7rem;
+            color: #8a7562;
+            margin-top: 4px;
+            display: block;
+        }
+        .edu-card.pop {
+            border-color: #f5a623;
+            background: #fff8ee;
+            box-shadow: 0 4px 0 #f5a62340, 0 8px 24px rgba(245, 166, 35, 0.12);
+        }
+
+        /* ===== GAME COMMON ===== */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            background: rgba(255, 245, 235, 0.6);
+            padding: 12px 20px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+        .game-header .score-display {
+            font-size: clamp(1rem, 2.4vw, 1.4rem);
+            font-weight: 700;
+            color: #4a2c1b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .game-header .score-display span {
+            background: #fff;
+            padding: 2px 14px;
+            border-radius: 40px;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .question-box {
+            background: #fffaf5;
+            border-radius: 60px;
+            padding: 24px 20px;
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            color: #3d2b1a;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+            border: 2px solid #f0e3d8;
+        }
+        .question-box .q-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #8a7562;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* options grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .option-btn {
+            background: #fffbf7;
+            border: 3px solid #e8ddd2;
+            border-radius: 40px;
+            padding: 18px 8px;
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            color: #3d2b1a;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.04);
+            touch-action: manipulation;
+            min-height: 72px;
+        }
+        .option-btn:active {
+            transform: scale(0.95);
+        }
+        .option-btn.correct {
+            background: #b8e6c8;
+            border-color: #3a9a70;
+            box-shadow: 0 0 0 4px #3a9a7040;
+        }
+        .option-btn.wrong {
+            background: #fcd0d0;
+            border-color: #d45a5a;
+            box-shadow: 0 0 0 4px #d45a5a40;
+        }
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* ===== BALLOON GAME ===== */
+        .balloon-area {
+            position: relative;
+            height: 340px;
+            background: linear-gradient(180deg, #d4e9ff 0%, #b3d9f5 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            margin: 12px 0 16px;
+            border: 3px solid #b0cce0;
+        }
+        .balloon {
+            position: absolute;
+            width: 70px;
+            height: 90px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: inset -4px -8px 12px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.10);
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #8a7a6a;
+        }
+        .balloon:active {
+            transform: scale(0.90);
+        }
+        .balloon .b-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== TRAIN GAME ===== */
+        .train-area {
+            background: linear-gradient(180deg, #d4e9ff 0%, #b3d9f5 100%);
+            border-radius: 40px;
+            padding: 24px 12px 20px;
+            margin: 12px 0 16px;
+            border: 3px solid #b0cce0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .train-engine {
+            font-size: 3.4rem;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.10));
+        }
+        .train-cars {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .train-car {
+            background: #ffdbb5;
+            border-radius: 20px 20px 12px 12px;
+            padding: 16px 18px;
+            min-width: 70px;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            color: #3d2b1a;
+            box-shadow: 0 6px 0 #b8926a, 0 8px 20px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+            border: 2px solid #f0d5b8;
+            touch-action: manipulation;
+        }
+        .train-car:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b8926a;
+        }
+        .train-car.correct {
+            background: #b8e6c8;
+            border-color: #3a9a70;
+            box-shadow: 0 0 0 4px #3a9a7040, 0 6px 0 #2a7a5a;
+        }
+        .train-car.wrong {
+            background: #fcd0d0;
+            border-color: #d45a5a;
+        }
+
+        /* ===== FISHING GAME ===== */
+        .fishing-area {
+            position: relative;
+            height: 340px;
+            background: linear-gradient(180deg, #7ec8e3 0%, #3a9ec4 40%, #1a7a9a 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            margin: 12px 0 16px;
+            border: 3px solid #2a7a9a;
+        }
+        .fish {
+            position: absolute;
+            font-size: 2.6rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            user-select: none;
+            touch-action: manipulation;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .fish .f-num {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 0 10px;
+            backdrop-filter: blur(2px);
+            min-width: 32px;
+            text-align: center;
+        }
+        .fish:active {
+            transform: scale(0.85);
+        }
+        .fish.correct {
+            filter: drop-shadow(0 0 20px #7be0a0);
+        }
+        .fish.wrong {
+            filter: drop-shadow(0 0 20px #ff7a7a);
+        }
+
+        /* ===== SPEED QUIZ ===== */
+        .timer-display {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            color: #d45a2e;
+            background: #fff5ee;
+            padding: 4px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .speed-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .speed-stat {
+            background: #fffaf5;
+            border-radius: 24px;
+            padding: 16px 8px;
+            text-align: center;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.04);
+            border: 2px solid #f0e3d8;
+        }
+        .speed-stat .num {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: #3d2b1a;
+        }
+        .speed-stat .lbl {
+            font-size: 0.8rem;
+            color: #8a7562;
+        }
+
+        /* ===== FINAL GAME ===== */
+        .final-result {
+            background: #fffaf5;
+            border-radius: 40px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.04);
+            border: 2px solid #f0e3d8;
+            margin-top: 16px;
+        }
+        .final-result .big-emoji {
+            font-size: 4rem;
+        }
+        .final-result .msg {
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            color: #3d2b1a;
+            margin: 8px 0;
+        }
+        .final-result .sub-msg {
+            color: #8a7562;
+            font-size: 1rem;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar-wrap {
+            background: #f0e3d8;
+            border-radius: 40px;
+            height: 14px;
+            overflow: hidden;
+            margin: 8px 0 12px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f5a623, #f7c948);
+            border-radius: 40px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        /* ===== STARS ===== */
+        .stars-display {
+            display: flex;
+            gap: 4px;
+            font-size: 1.6rem;
+            align-items: center;
+        }
+        .stars-display .star-off {
+            opacity: 0.2;
+            filter: grayscale(1);
+        }
+
+        /* ===== FEEDBACK ===== */
+        .feedback-toast {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 20px 36px;
+            border-radius: 60px;
+            font-size: clamp(1.4rem, 4vw, 2.4rem);
+            font-weight: 700;
+            z-index: 999;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .feedback-toast.show {
+            opacity: 1;
+        }
+        .feedback-toast.success {
+            background: rgba(58, 154, 112, 0.92);
+        }
+        .feedback-toast.error {
+            background: rgba(200, 80, 80, 0.92);
+        }
+        .feedback-toast.info {
+            background: rgba(60, 120, 200, 0.92);
+        }
+
+        /* ===== MISC ===== */
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-24 {
+            margin-top: 24px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .gap-12 {
+            gap: 12px;
+        }
+        .w-full {
+            width: 100%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 16px 12px 20px;
+                border-radius: 40px;
+            }
+            .home-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .home-card {
+                padding: 16px 8px 14px;
+            }
+            .home-card .emoji-big {
+                font-size: 2.6rem;
+            }
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .option-btn {
+                padding: 14px 6px;
+                min-height: 60px;
+                font-size: 1.2rem;
+            }
+            .edu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                gap: 8px;
+            }
+            .edu-card {
+                padding: 10px 4px;
+                font-size: 0.9rem;
+            }
+            .balloon {
+                width: 56px;
+                height: 72px;
+                font-size: 1.2rem;
+            }
+            .balloon::after {
+                height: 14px;
+                bottom: -14px;
+            }
+            .train-car {
+                min-width: 56px;
+                padding: 12px 10px;
+                font-size: 1.2rem;
+            }
+            .fish {
+                font-size: 2rem;
+            }
+            .fish .f-num {
+                font-size: 0.9rem;
+                padding: 0 6px;
+                min-width: 26px;
+            }
+            .game-header {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+                min-height: 52px;
+                min-width: 80px;
+            }
+            .btn-sm {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+                min-height: 40px;
+                min-width: 60px;
+            }
+            .speed-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .speed-stat {
+                padding: 12px 4px;
+            }
+            .speed-stat .num {
+                font-size: 1.4rem;
+            }
+            .question-box {
+                padding: 16px 12px;
+                font-size: 1.6rem;
+                border-radius: 40px;
+            }
+            .feedback-toast {
+                padding: 14px 24px;
+                font-size: 1.2rem;
+                top: 15%;
+            }
+            .title-main {
+                font-size: 1.8rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+                padding: 2px 16px;
+            }
+            .stars-display {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 400px) {
+            .home-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .home-card .emoji-big {
+                font-size: 2rem;
+            }
+            .home-card .label {
+                font-size: 1rem;
+            }
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .option-btn {
+                font-size: 1rem;
+                min-height: 50px;
+                padding: 10px 4px;
+            }
+            .balloon {
+                width: 46px;
+                height: 60px;
+                font-size: 1rem;
+            }
+            .balloon::after {
+                height: 10px;
+                bottom: -10px;
+            }
+            .train-car {
+                min-width: 46px;
+                padding: 8px 6px;
+                font-size: 1rem;
+            }
+            .fish {
+                font-size: 1.6rem;
+            }
+            .fish .f-num {
+                font-size: 0.7rem;
+                padding: 0 4px;
+                min-width: 20px;
+            }
+            .question-box {
+                font-size: 1.2rem;
+                padding: 12px 8px;
+            }
+            .btn {
+                padding: 10px 14px;
+                font-size: 0.9rem;
+                min-height: 44px;
+                min-width: 60px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .pop-anim {
+            animation: pop 0.4s ease forwards;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            75% {
+                transform: translateX(8px);
+            }
+        }
+        .shake-anim {
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes starBurst {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.4) rotate(20deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        .star-burst {
+            animation: starBurst 0.5s ease forwards;
+        }
+
+        /* scrollable edu */
+        .edu-scroll {
+            max-height: 460px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+        .edu-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .edu-scroll::-webkit-scrollbar-track {
+            background: #f0e3d8;
+            border-radius: 10px;
+        }
+        .edu-scroll::-webkit-scrollbar-thumb {
+            background: #d4b8a0;
+            border-radius: 10px;
+        }
+
+        /* hidden helper */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="app">
+
+        <!-- ===== FEEDBACK TOAST ===== -->
+        <div class="feedback-toast" id="feedbackToast"></div>
+
+        <!-- ===== SCREEN: HOME ===== -->
+        <div class="screen active" id="screenHome">
+            <h1 class="title-main">🎮 ماجراجویی در <span class="highlight">سرزمین ضرب</span></h1>
+            <div class="subtitle">✨ با بازی، ضرب‌های ۷، ۸ و ۹ را یاد بگیر! ✨</div>
+
+            <div class="home-grid">
+                <div class="home-card card-blue" data-number="7">
+                    <div class="emoji-big">🔵</div>
+                    <div class="label">ضرب ۷</div>
+                    <div class="sub-label">بیا شروع کنیم!</div>
+                </div>
+                <div class="home-card card-green" data-number="8">
+                    <div class="emoji-big">🟢</div>
+                    <div class="label">ضرب ۸</div>
+                    <div class="sub-label">قدرت بگیر!</div>
+                </div>
+                <div class="home-card card-orange" data-number="9">
+                    <div class="emoji-big">🟠</div>
+                    <div class="label">ضرب ۹</div>
+                    <div class="sub-label">نهایی‌ترین!</div>
+                </div>
+                <div class="home-card card-gold" data-number="final">
+                    <div class="emoji-big">⭐</div>
+                    <div class="label">بازی نهایی</div>
+                    <div class="sub-label">قهرمان ضرب!</div>
+                </div>
+            </div>
+
+            <!-- progress summary -->
+            <div style="margin-top:20px;background:#fffaf5;border-radius:40px;padding:14px 20px;border:2px solid #f0e3d8;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <span style="font-weight:700;color:#4a2c1b;">🌟 پیشرفت تو</span>
+                    <span id="homeStars" style="font-size:1.2rem;">⭐ ۰</span>
+                    <span id="homePoints" style="font-weight:600;color:#d45a2e;">امتیاز: ۰</span>
+                </div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" id="homeProgress" style="width:0%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#8a7562;">
+                    <span>🌱 شروع</span>
+                    <span>⭐ قهرمان</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SCREEN: NUMBER MENU ===== -->
+        <div class="screen" id="screenNumberMenu">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <button class="btn btn-back btn-sm" data-screen="home">↩ بازگشت</button>
+                <span style="font-size:1.6rem;font-weight:800;color:#4a2c1b;" id="numMenuTitle">ضرب ۷</span>
+                <span style="font-size:1.2rem;font-weight:600;color:#d45a2e;" id="numMenuScore">⭐ ۰</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:12px 0;">
+                <button class="btn btn-blue btn-sm" data-subscreen="edu">📖 آموزش</button>
+                <button class="btn btn-pink btn-sm" data-subscreen="game1">🎯 جواب را پیدا کن</button>
+                <button class="btn btn-purple btn-sm" data-subscreen="game2">🎈 بالن‌ها</button>
+                <button class="btn btn-green btn-sm" data-subscreen="game3">🚂 قطار</button>
+                <button class="btn btn-orange btn-sm" data-subscreen="game4">🐟 ماهیگیری</button>
+                <button class="btn btn-gold btn-sm" data-subscreen="game5">⚡ مسابقه سریع</button>
+            </div>
+            <div id="numberSubScreen">
+                <!-- dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- ===== SCREEN: FINAL GAME ===== -->
+        <div class="screen" id="screenFinal">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <button class="btn btn-back btn-sm" data-screen="home">↩ بازگشت</button>
+                <span style="font-size:1.6rem;font-weight:800;color:#4a2c1b;">⭐ قهرمان جدول ضرب</span>
+                <span style="font-size:1.2rem;font-weight:600;color:#d45a2e;" id="finalScoreDisplay">⭐ ۰</span>
+            </div>
+            <div id="finalContent">
+                <!-- dynamically loaded -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+        const MULT_TABLES = {
+            7: [7, 14, 21, 28, 35, 42, 49, 56, 63, 70],
+            8: [8, 16, 24, 32, 40, 48, 56, 64, 72, 80],
+            9: [9, 18, 27, 36, 45, 54, 63, 72, 81, 90]
+        };
+        const NUMBER_NAMES = { 7: 'هفت', 8: 'هشت', 9: 'نه' };
+        const ALL_NUMBERS = [7, 8, 9];
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let state = {
+            currentNumber: 7, // 7,8,9 or 'final'
+            points: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            stars: 0,
+            bestScore: 0,
+            level: 0,
+            // per-number progress
+            progress: { 7: 0, 8: 0, 9: 0 },
+            // game specific
+            game1Answered: false,
+            game2Answered: false,
+            game3Answered: false,
+            game4Answered: false,
+            game5Active: false,
+            game5Timer: null,
+            game5Remaining: 60,
+            game5Correct: 0,
+            game5Wrong: 0,
+            game5Total: 0,
+            finalQuestions: [],
+            finalIndex: 0,
+            finalCorrect: 0,
+            finalWrong: 0,
+            finalDone: false,
+        };
+
+        // ============================================================
+        //  PERSISTENCE
+        // ============================================================
+        function saveState() {
+            try {
+                const data = {
+                    points: state.points,
+                    correctCount: state.correctCount,
+                    wrongCount: state.wrongCount,
+                    stars: state.stars,
+                    bestScore: state.bestScore,
+                    level: state.level,
+                    progress: state.progress,
+                };
+                localStorage.setItem('multiplication_land', JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('multiplication_land');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                state.points = data.points || 0;
+                state.correctCount = data.correctCount || 0;
+                state.wrongCount = data.wrongCount || 0;
+                state.stars = data.stars || 0;
+                state.bestScore = data.bestScore || 0;
+                state.level = data.level || 0;
+                if (data.progress) {
+                    state.progress = { ...state.progress, ...data.progress };
+                }
+            } catch (e) {}
+        }
+
+        // ============================================================
+        //  HELPERS
+        // ============================================================
+        function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = rand(0, i);
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getMultiplications(num) {
+            return MULT_TABLES[num] || [];
+        }
+
+        function getStarLevel(stars) {
+            if (stars >= 30) return { label: '🏆 قهرمان ضرب', level: 4 };
+            if (stars >= 20) return { label: '⭐⭐⭐ سطح سوم', level: 3 };
+            if (stars >= 10) return { label: '⭐⭐ سطح دوم', level: 2 };
+            if (stars >= 5) return { label: '⭐ سطح اول', level: 1 };
+            return { label: '🌱 شروع', level: 0 };
+        }
+
+        function updateStarsAndLevel() {
+            const info = getStarLevel(state.stars);
+            state.level = info.level;
+            saveState();
+            return info;
+        }
+
+        function addPoints(pts) {
+            state.points += pts;
+            // stars: every 10 points = 1 star (but also bonus from correct answers)
+            const newStars = Math.floor(state.points / 10);
+            if (newStars > state.stars) {
+                state.stars = newStars;
+                // show star animation
+                showFeedback('⭐ ستاره گرفتی!', 'success');
+            } else {
+                state.stars = Math.max(state.stars, newStars);
+            }
+            updateStarsAndLevel();
+            saveState();
+            updateAllUI();
+        }
+
+        function addCorrect() {
+            state.correctCount++;
+            // +10 points per correct
+            addPoints(10);
+            // bonus for speed? handled per-game
+            saveState();
+            updateAllUI();
+        }
+
+        function addWrong() {
+            state.wrongCount++;
+            saveState();
+            updateAllUI();
+        }
+
+        function getProgress(num) {
+            return state.progress[num] || 0;
+        }
+
+        function setProgress(num, val) {
+            state.progress[num] = Math.min(100, Math.max(0, val));
+            saveState();
+            updateAllUI();
+        }
+
+        // ============================================================
+        //  UI UPDATES
+        // ============================================================
+        function updateAllUI() {
+            // home
+            document.getElementById('homeStars').textContent = '⭐ ' + state.stars;
+            document.getElementById('homePoints').textContent = 'امتیاز: ' + state.points;
+            const pct = Math.min(100, (state.stars / 30) * 100);
+            document.getElementById('homeProgress').style.width = pct + '%';
+
+            // number menu
+            const el = document.getElementById('numMenuScore');
+            if (el) el.textContent = '⭐ ' + state.stars;
+
+            // final
+            const fEl = document.getElementById('finalScoreDisplay');
+            if (fEl) fEl.textContent = '⭐ ' + state.stars;
+        }
+
+        function showFeedback(msg, type = 'info', duration = 1200) {
+            const toast = document.getElementById('feedbackToast');
+            toast.textContent = msg;
+            toast.className = 'feedback-toast ' + type + ' show';
+            clearTimeout(toast._hide);
+            toast._hide = setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // ============================================================
+        //  NAVIGATION
+        // ============================================================
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            // stop any game timers
+            if (id !== 'screenNumberMenu' && id !== 'screenFinal') {
+                stopGame5Timer();
+            }
+            updateAllUI();
+        }
+
+        function goToNumberMenu(num) {
+            state.currentNumber = num;
+            document.getElementById('numMenuTitle').textContent = 'ضرب ' + NUMBER_NAMES[num] || ('ضرب ' + num);
+            showScreen('screenNumberMenu');
+            renderNumberSubScreen('edu'); // default to education
+            updateAllUI();
+        }
+
+        function goToFinal() {
+            state.currentNumber = 'final';
+            showScreen('screenFinal');
+            initFinalGame();
+            updateAllUI();
+        }
+
+        // ============================================================
+        //  RENDER: NUMBER SUB-SCREEN
+        // ============================================================
+        function renderNumberSubScreen(subscreen) {
+            const container = document.getElementById('numberSubScreen');
+            const num = state.currentNumber;
+            if (!num || num === 'final') return;
+
+            // clear
+            container.innerHTML = '';
+
+            switch (subscreen) {
+                case 'edu':
+                    renderEducation(container, num);
+                    break;
+                case 'game1':
+                    renderGame1(container, num);
+                    break;
+                case 'game2':
+                    renderGame2(container, num);
+                    break;
+                case 'game3':
+                    renderGame3(container, num);
+                    break;
+                case 'game4':
+                    renderGame4(container, num);
+                    break;
+                case 'game5':
+                    renderGame5(container, num);
+                    break;
+                default:
+                    renderEducation(container, num);
+            }
+        }
+
+        // ---------- EDUCATION ----------
+        function renderEducation(container, num) {
+            const table = getMultiplications(num);
+            let html = `
+                <div class="question-box" style="font-size:clamp(1.2rem,3vw,1.8rem);padding:16px;">
+                    📚 جدول ضرب <strong>${NUMBER_NAMES[num]}</strong>
+                    <span style="display:block;font-size:0.8rem;font-weight:400;color:#8a7562;">روی هر کارت کلیک کن تا ببینی!</span>
+                </div>
+                <div class="edu-scroll">
+                    <div class="edu-grid">
+            `;
+            table.forEach((val, idx) => {
+                const multiplier = idx + 1;
+                html += `
+                    <div class="edu-card" data-num="${num}" data-mult="${multiplier}" data-val="${val}">
+                        <div class="eq">${num} × ${multiplier}</div>
+                        <div class="ans">= ${val}</div>
+                        <span class="hint">👆 کلیک کن</span>
+                    </div>
+                `;
+            });
+            html += `
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:12px;">
+                    <button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="edu" style="background:#f0e3d8;color:#4a2c1b;">🔄 دوباره ببین</button>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            // click handlers for edu cards
+            container.querySelectorAll('.edu-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const n = parseInt(this.dataset.num);
+                    const m = parseInt(this.dataset.mult);
+                    const v = parseInt(this.dataset.val);
+                    const msg = `${n} ضربدر ${m} می‌شود ${v}`;
+                    showFeedback('🧮 ' + msg, 'info', 1500);
+                    this.classList.add('pop');
+                    setTimeout(() => this.classList.remove('pop'), 400);
+                    // speak (if supported)
+                    try {
+                        const u = new SpeechSynthesisUtterance(msg + ' . ' + NUMBER_NAMES[n] + ' ضربدر ' + m + ' برابر است با ' +
+                            v);
+                        u.lang = 'fa-IR';
+                        u.rate = 0.85;
+                        u.pitch = 1.1;
+                        window.speechSynthesis.speak(u);
+                    } catch (e) {}
+                });
+            });
+
+            // "دوباره ببین" button
+            container.querySelector('[data-subscreen="edu"]')?.addEventListener('click', function() {
+                renderNumberSubScreen('edu');
+            });
+        }
+
+        // ---------- GAME 1: جواب را پیدا کن ----------
+        function renderGame1(container, num) {
+            state.game1Answered = false;
+            const table = getMultiplications(num);
+            const idx = rand(0, table.length - 1);
+            const multiplier = idx + 1;
+            const correct = table[idx];
+
+            // generate distractors
+            let distractors = [];
+            const pool = [];
+            for (let n of ALL_NUMBERS) {
+                pool.push(...getMultiplications(n));
+            }
+            const shuffledPool = shuffle([...pool]);
+            for (let v of shuffledPool) {
+                if (v !== correct && !distractors.includes(v)) {
+                    distractors.push(v);
+                    if (distractors.length >= 3) break;
+                }
+            }
+            while (distractors.length < 3) {
+                const alt = correct + rand(-5, 5);
+                if (alt > 0 && alt !== correct && !distractors.includes(alt)) distractors.push(alt);
+            }
+            const options = shuffle([correct, ...distractors]);
+
+            let html = `
+                <div class="game-header">
+                    <span class="score-display">🎯 امتیاز: <span>${state.points}</span></span>
+                    <span class="score-display">⭐ ${state.stars}</span>
+                </div>
+                <div class="question-box">
+                    <span class="q-label">🤔 جواب درست کدام است؟</span>
+                    ${num} × ${multiplier} = ؟
+                </div>
+                <div class="options-grid" id="game1Options">
+            `;
+            options.forEach(opt => {
+                html += `<button class="option-btn" data-value="${opt}">${opt}</button>`;
+            });
+            html += `
+                </div>
+                <div style="text-align:center;margin-top:8px;">
+                    <button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="game1">🔄 سؤال جدید</button>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            const optContainer = container.querySelector('#game1Options');
+            let answered = false;
+            optContainer.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (answered) return;
+                    const val = parseInt(this.dataset.value);
+                    const isCorrect = (val === correct);
+                    answered = true;
+                    state.game1Answered = true;
+
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        addCorrect();
+                        // bonus if answered quickly? just a little extra
+                        addPoints(2); // bonus
+                        showFeedback('🎉 آفرین! 🌟', 'success', 1200);
+                        // star animation
+                        const starsEl = document.querySelector('.stars-display');
+                        if (starsEl) starsEl.classList.add('star-burst');
+                        setTimeout(() => {
+                            document.querySelectorAll('.star-burst').forEach(el => el.classList.remove(
+                            'star-burst'));
+                        }, 600);
+                    } else {
+                        this.classList.add('wrong');
+                        addWrong();
+                        // highlight correct
+                        optContainer.querySelectorAll('.option-btn').forEach(b => {
+                            if (parseInt(b.dataset.value) === correct) {
+                                b.classList.add('correct');
+                            }
+                        });
+                        showFeedback('😊 اشکالی نداره! دوباره فکر کن', 'error', 1500);
+                    }
+                    // disable all
+                    optContainer.querySelectorAll('.option-btn').forEach(b => b.classList.add('disabled'));
+                    // update progress
+                    const p = getProgress(num);
+                    setProgress(num, Math.min(100, p + 2));
+                });
+            });
+
+            // new question
+            container.querySelector('[data-subscreen="game1"]')?.addEventListener('click', function() {
+                renderNumberSubScreen('game1');
+            });
+        }
+
+        // ---------- GAME 2: بالن‌های ضرب ----------
+        function renderGame2(container, num) {
+            state.game2Answered = false;
+            const table = getMultiplications(num);
+            const idx = rand(0, table.length - 1);
+            const multiplier = idx + 1;
+            const correct = table[idx];
+
+            // generate balloons: 5-8 balloons with numbers
+            const balloonCount = rand(6, 9);
+            let vals = [];
+            const pool = [];
+            for (let n of ALL_NUMBERS) {
+                pool.push(...getMultiplications(n));
+            }
+            const shuffledPool = shuffle([...pool]);
+            for (let v of shuffledPool) {
+                if (!vals.includes(v)) {
+                    vals.push(v);
+                    if (vals.length >= balloonCount) break;
+                }
+            }
+            while (vals.length < balloonCount) {
+                const alt = correct + rand(-8, 8);
+                if (alt > 0 && !vals.includes(alt)) vals.push(alt);
+            }
+            // ensure correct is in the list
+            if (!vals.includes(correct)) {
+                vals[rand(0, vals.length - 1)] = correct;
+            }
+            vals = shuffle(vals);
+
+            // colors
+            const colors = ['#e8739a', '#4a90d9', '#4caf84', '#f5a623', '#9b6bcc', '#e05a5a', '#5ab0d4', '#e8a84a', '#6abf8a'];
+
+            let html = `
+                <div class="game-header">
+                    <span class="score-display">🎈 امتیاز: <span>${state.points}</span></span>
+                    <span class="score-display">⭐ ${state.stars}</span>
+                </div>
+                <div class="question-box" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                    <span class="q-label">🎈 بالن درست را بزن!</span>
+                    ${num} × ${multiplier} = ؟
+                </div>
+                <div class="balloon-area" id="balloonArea">
+            `;
+            // place balloons randomly
+            const area = document.createElement('div');
+            area.className = 'balloon-area';
+            area.id = 'balloonArea';
+
+            // we'll add balloons via JS after mounting
+            container.innerHTML = html;
+            const areaEl = container.querySelector('#balloonArea');
+            if (!areaEl) return;
+
+            const usedPositions = [];
+            vals.forEach((val, i) => {
+                const color = colors[i % colors.length];
+                let left, top;
+                let attempts = 0;
+                do {
+                    left = rand(5, 80);
+                    top = rand(5, 70);
+                    attempts++;
+                } while (attempts < 30 && usedPositions.some(p => Math.abs(p[0] - left) < 20 && Math.abs(p[1] - top) <
+                20));
+                usedPositions.push([left, top]);
+
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = left + '%';
+                balloon.style.top = top + '%';
+                balloon.style.background = `radial-gradient(circle at 30% 30%, ${color}, ${adjustColor(color, -30)})`;
+                balloon.dataset.value = val;
+                balloon.dataset.correct = (val === correct) ? 'true' : 'false';
+                balloon.innerHTML = `<span class="b-text">${val}</span>`;
+                areaEl.appendChild(balloon);
+
+                balloon.addEventListener('click', function() {
+                    if (state.game2Answered) return;
+                    const isCorrect = (this.dataset.correct === 'true');
+                    state.game2Answered = true;
+                    if (isCorrect) {
+                        this.style.transform = 'scale(1.3)';
+                        this.style.boxShadow = '0 0 40px #7be0a0';
+                        addCorrect();
+                        addPoints(3);
+                        showFeedback('🎈 آفرین! بالن درست! 🌟', 'success', 1200);
+                        setProgress(num, Math.min(100, getProgress(num) + 3));
+                    } else {
+                        this.style.transform = 'scale(0.8)';
+                        this.style.boxShadow = '0 0 40px #ff7a7a';
+                        addWrong();
+                        // highlight correct balloon
+                        areaEl.querySelectorAll('.balloon').forEach(b => {
+                            if (b.dataset.correct === 'true') {
+                                b.style.transform = 'scale(1.2)';
+                                b.style.boxShadow = '0 0 30px #7be0a0';
+                            }
+                        });
+                        showFeedback('😊 نه! دوباره امتحان کن', 'error', 1500);
+                    }
+                    // disable all
+                    areaEl.querySelectorAll('.balloon').forEach(b => {
+                        b.style.pointerEvents = 'none';
+                    });
+                });
+            });
+
+            // add refresh button
+            const btnDiv = document.createElement('div');
+            btnDiv.style.textAlign = 'center';
+            btnDiv.style.marginTop = '12px';
+            btnDiv.innerHTML =
+                `<button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="game2">🔄 بازی جدید</button>`;
+            container.appendChild(btnDiv);
+
+            btnDiv.querySelector('[data-subscreen="game2"]')?.addEventListener('click', function() {
+                renderNumberSubScreen('game2');
+            });
+        }
+
+        function adjustColor(color, amount) {
+            // simple darken/lighten
+            let r = parseInt(color.slice(1, 2), 16) * 17 || parseInt(color.slice(1, 3), 16);
+            let g = parseInt(color.slice(2, 3), 16) * 17 || parseInt(color.slice(3, 5), 16);
+            let b = parseInt(color.slice(3, 4), 16) * 17 || parseInt(color.slice(5, 7), 16);
+            if (color.startsWith('#')) {
+                if (color.length === 7) {
+                    r = parseInt(color.slice(1, 3), 16);
+                    g = parseInt(color.slice(3, 5), 16);
+                    b = parseInt(color.slice(5, 7), 16);
+                } else if (color.length === 4) {
+                    r = parseInt(color.slice(1, 2), 16) * 17;
+                    g = parseInt(color.slice(2, 3), 16) * 17;
+                    b = parseInt(color.slice(3, 4), 16) * 17;
+                }
+            }
+            r = Math.max(0, Math.min(255, r + amount));
+            g = Math.max(0, Math.min(255, g + amount));
+            b = Math.max(0, Math.min(255, b + amount));
+            return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+        }
+
+        // ---------- GAME 3: قطار ضرب ----------
+        function renderGame3(container, num) {
+            state.game3Answered = false;
+            const table = getMultiplications(num);
+            const idx = rand(0, table.length - 1);
+            const multiplier = idx + 1;
+            const correct = table[idx];
+
+            // generate car values
+            let carVals = [];
+            const pool = [];
+            for (let n of ALL_NUMBERS) {
+                pool.push(...getMultiplications(n));
+            }
+            const shuffledPool = shuffle([...pool]);
+            for (let v of shuffledPool) {
+                if (!carVals.includes(v)) {
+                    carVals.push(v);
+                    if (carVals.length >= 4) break;
+                }
+            }
+            while (carVals.length < 4) {
+                const alt = correct + rand(-6, 6);
+                if (alt > 0 && !carVals.includes(alt)) carVals.push(alt);
+            }
+            if (!carVals.includes(correct)) {
+                carVals[rand(0, carVals.length - 1)] = correct;
+            }
+            carVals = shuffle(carVals);
+
+            let html = `
+                <div class="game-header">
+                    <span class="score-display">🚂 امتیاز: <span>${state.points}</span></span>
+                    <span class="score-display">⭐ ${state.stars}</span>
+                </div>
+                <div class="question-box" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                    <span class="q-label">🚂 واگن درست را انتخاب کن!</span>
+                    ${num} × ${multiplier} = ؟
+                </div>
+                <div class="train-area">
+                    <div class="train-engine">🚂</div>
+                    <div class="train-cars" id="trainCars">
+            `;
+            carVals.forEach(val => {
+                const isCorrect = (val === correct);
+                html += `
+                    <div class="train-car" data-value="${val}" data-correct="${isCorrect}">
+                        ${val}
+                    </div>
+                `;
+            });
+            html += `
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:8px;">
+                    <button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="game3">🔄 قطار جدید</button>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            const cars = container.querySelectorAll('.train-car');
+            let answered = false;
+            cars.forEach(car => {
+                car.addEventListener('click', function() {
+                    if (answered) return;
+                    const isCorrect = (this.dataset.correct === 'true');
+                    answered = true;
+                    state.game3Answered = true;
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        addCorrect();
+                        addPoints(3);
+                        showFeedback('🚂 آفرین! قطار حرکت کرد! 🌟', 'success', 1200);
+                        setProgress(num, Math.min(100, getProgress(num) + 3));
+                        // make train move animation
+                        const engine = container.querySelector('.train-engine');
+                        if (engine) {
+                            engine.style.transition = 'transform 0.6s ease';
+                            engine.style.transform = 'translateX(40px)';
+                            setTimeout(() => { engine.style.transform = 'translateX(0)'; }, 700);
+                        }
+                    } else {
+                        this.classList.add('wrong');
+                        addWrong();
+                        cars.forEach(c => {
+                            if (c.dataset.correct === 'true') {
+                                c.classList.add('correct');
+                            }
+                        });
+                        showFeedback('😊 نه! واگن درست رو پیدا کن', 'error', 1500);
+                    }
+                    cars.forEach(c => c.style.pointerEvents = 'none');
+                });
+            });
+
+            container.querySelector('[data-subscreen="game3"]')?.addEventListener('click', function() {
+                renderNumberSubScreen('game3');
+            });
+        }
+
+        // ---------- GAME 4: ماهیگیری ضرب ----------
+        function renderGame4(container, num) {
+            state.game4Answered = false;
+            const table = getMultiplications(num);
+            const idx = rand(0, table.length - 1);
+            const multiplier = idx + 1;
+            const correct = table[idx];
+
+            // generate fish values
+            let fishVals = [];
+            const pool = [];
+            for (let n of ALL_NUMBERS) {
+                pool.push(...getMultiplications(n));
+            }
+            const shuffledPool = shuffle([...pool]);
+            for (let v of shuffledPool) {
+                if (!fishVals.includes(v)) {
+                    fishVals.push(v);
+                    if (fishVals.length >= 5) break;
+                }
+            }
+            while (fishVals.length < 5) {
+                const alt = correct + rand(-7, 7);
+                if (alt > 0 && !fishVals.includes(alt)) fishVals.push(alt);
+            }
+            if (!fishVals.includes(correct)) {
+                fishVals[rand(0, fishVals.length - 1)] = correct;
+            }
+            fishVals = shuffle(fishVals);
+
+            const fishEmojis = ['🐟', '🐠', '🐡', '🐙', '🦈', '🐬', '🐳'];
+
+            let html = `
+                <div class="game-header">
+                    <span class="score-display">🐟 امتیاز: <span>${state.points}</span></span>
+                    <span class="score-display">⭐ ${state.stars}</span>
+                </div>
+                <div class="question-box" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                    <span class="q-label">🐟 ماهی درست را بگیر!</span>
+                    ${num} × ${multiplier} = ؟
+                </div>
+                <div class="fishing-area" id="fishingArea">
+            `;
+            container.innerHTML = html;
+            const area = container.querySelector('#fishingArea');
+            if (!area) return;
+
+            const usedPos = [];
+            fishVals.forEach((val, i) => {
+                let left, top;
+                let attempts = 0;
+                do {
+                    left = rand(3, 82);
+                    top = rand(5, 78);
+                    attempts++;
+                } while (attempts < 30 && usedPos.some(p => Math.abs(p[0] - left) < 18 && Math.abs(p[1] - top) < 18));
+                usedPos.push([left, top]);
+
+                const fish = document.createElement('div');
+                fish.className = 'fish';
+                fish.style.left = left + '%';
+                fish.style.top = top + '%';
+                fish.dataset.value = val;
+                fish.dataset.correct = (val === correct) ? 'true' : 'false';
+                const emoji = fishEmojis[i % fishEmojis.length];
+                fish.innerHTML = `${emoji} <span class="f-num">${val}</span>`;
+                // random swim direction
+                const dx = (Math.random() > 0.5 ? 1 : -1) * rand(1, 3);
+                const dy = (Math.random() > 0.5 ? 1 : -1) * rand(1, 3);
+                fish.style.transition = `transform ${rand(2,4)}s ease-in-out`;
+                fish.style.transform = `translate(${dx * rand(5,20)}px, ${dy * rand(5,20)}px)`;
+                area.appendChild(fish);
+
+                // animation loop
+                let dirX = dx,
+                    dirY = dy;
+                setInterval(() => {
+                    if (state.game4Answered) return;
+                    const rect = fish.getBoundingClientRect();
+                    const areaRect = area.getBoundingClientRect();
+                    let x = parseFloat(fish.style.left) || 0;
+                    let y = parseFloat(fish.style.top) || 0;
+                    x += dirX * 0.15;
+                    y += dirY * 0.15;
+                    if (x < 2 || x > 85) dirX *= -1;
+                    if (y < 2 || y > 85) dirY *= -1;
+                    fish.style.left = Math.max(2, Math.min(85, x)) + '%';
+                    fish.style.top = Math.max(2, Math.min(85, y)) + '%';
+                }, 200);
+
+                fish.addEventListener('click', function() {
+                    if (state.game4Answered) return;
+                    const isCorrect = (this.dataset.correct === 'true');
+                    state.game4Answered = true;
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        this.style.transform = 'scale(1.4)';
+                        addCorrect();
+                        addPoints(3);
+                        showFeedback('🐟 آفرین! ماهی رو گرفتی! 🌟', 'success', 1200);
+                        setProgress(num, Math.min(100, getProgress(num) + 3));
+                    } else {
+                        this.classList.add('wrong');
+                        this.style.transform = 'scale(0.7)';
+                        addWrong();
+                        area.querySelectorAll('.fish').forEach(f => {
+                            if (f.dataset.correct === 'true') {
+                                f.classList.add('correct');
+                                f.style.transform = 'scale(1.3)';
+                            }
+                        });
+                        showFeedback('😊 نه! اون ماهی نیست', 'error', 1500);
+                    }
+                    area.querySelectorAll('.fish').forEach(f => f.style.pointerEvents = 'none');
+                });
+            });
+
+            const btnDiv = document.createElement('div');
+            btnDiv.style.textAlign = 'center';
+            btnDiv.style.marginTop = '12px';
+            btnDiv.innerHTML =
+                `<button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="game4">🔄 بازی جدید</button>`;
+            container.appendChild(btnDiv);
+            btnDiv.querySelector('[data-subscreen="game4"]')?.addEventListener('click', function() {
+                renderNumberSubScreen('game4');
+            });
+        }
+
+        // ---------- GAME 5: مسابقه سریع ----------
+        function renderGame5(container, num) {
+            // if game is active, stop it
+            stopGame5Timer();
+
+            state.game5Active = false;
+            state.game5Remaining = 60;
+            state.game5Correct = 0;
+            state.game5Wrong = 0;
+            state.game5Total = 0;
+
+            let html = `
+                <div class="game-header">
+                    <span class="score-display">⚡ امتیاز: <span>${state.points}</span></span>
+                    <span class="score-display">⭐ ${state.stars}</span>
+                </div>
+                <div style="text-align:center;margin-bottom:12px;">
+                    <span class="timer-display" id="game5Timer">⏱ ۶۰</span>
+                </div>
+                <div class="question-box" id="game5Question" style="font-size:clamp(1.4rem,4vw,2.2rem);">
+                    <span class="q-label">⏳ سریع جواب بده!</span>
+                    ${num} × ? = ؟
+                </div>
+                <div class="options-grid" id="game5Options">
+                    <!-- dynamically -->
+                </div>
+                <div style="display:flex;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap;">
+                    <button class="btn btn-gold btn-sm" id="game5StartBtn">🚀 شروع مسابقه</button>
+                    <button class="btn btn-back btn-sm" data-num="${num}" data-subscreen="game5">🔄 دوباره</button>
+                </div>
+                <div class="speed-stats hidden" id="game5Stats">
+                    <div class="speed-stat"><div class="num" id="g5Correct">۰</div><div class="lbl">✅ درست</div></div>
+                    <div class="speed-stat"><div class="num" id="g5Wrong">۰</div><div class="lbl">❌ غلط</div></div>
+                    <div class="speed-stat"><div class="num" id="g5Score">۰</div><div class="lbl">⭐ امتیاز</div></div>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            const startBtn = container.querySelector('#game5StartBtn');
+            const timerEl = container.querySelector('#game5Timer');
+            const questionEl = container.querySelector('#game5Question');
+            const optionsEl = container.querySelector('#game5Options');
+            const statsEl = container.querySelector('#game5Stats');
+            const cEl = container.querySelector('#g5Correct');
+            const wEl = container.querySelector('#g5Wrong');
+            const sEl = container.querySelector('#g5Score');
+
+            let timerInterval = null;
+            let active = false;
+            let answered = false;
+            let qNum = num;
+
+            function generateQuestion() {
+                const table = getMultiplications(qNum);
+                const idx = rand(0, table.length - 1);
+                const multiplier = idx + 1;
+                const correct = table[idx];
+
+                // distractors
+                let dists = [];
+                const pool = [];
+                for (let n of ALL_NUMBERS) {
+                    pool.push(...getMultiplications(n));
+                }
+                const sp = shuffle([...pool]);
+                for (let v of sp) {
+                    if (v !== correct && !dists.includes(v)) {
+                        dists.push(v);
+                        if (dists.length >= 3) break;
+                    }
+                }
+                while (dists.length < 3) {
+                    const alt = correct + rand(-5, 5);
+                    if (alt > 0 && alt !== correct && !dists.includes(alt)) dists.push(alt);
+                }
+                const options = shuffle([correct, ...dists]);
+
+                return { multiplier, correct, options };
+            }
+
+            function renderQuestion() {
+                if (!active) return;
+                const q = generateQuestion();
+                questionEl.innerHTML = `
+                    <span class="q-label">⏳ سریع جواب بده!</span>
+                    ${qNum} × ${q.multiplier} = ؟
+                `;
+                optionsEl.innerHTML = '';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt;
+                    btn.dataset.value = opt;
+                    btn.dataset.correct = (opt === q.correct) ? 'true' : 'false';
+                    optionsEl.appendChild(btn);
+                });
+                answered = false;
+                optionsEl.querySelectorAll('.option-btn').forEach(b => {
+                    b.addEventListener('click', function() {
+                        if (answered || !active) return;
+                        answered = true;
+                        const isCorrect = (this.dataset.correct === 'true');
+                        if (isCorrect) {
+                            this.classList.add('correct');
+                            state.game5Correct++;
+                            addCorrect();
+                            addPoints(2); // bonus for speed
+                        } else {
+                            this.classList.add('wrong');
+                            state.game5Wrong++;
+                            addWrong();
+                            // show correct
+                            optionsEl.querySelectorAll('.option-btn').forEach(bb => {
+                                if (bb.dataset.correct === 'true') bb.classList.add('correct');
+                            });
+                            showFeedback('😊 اشکال نداره!', 'error', 800);
+                        }
+                        state.game5Total++;
+                        // update stats
+                        cEl.textContent = state.game5Correct;
+                        wEl.textContent = state.game5Wrong;
+                        sEl.textContent = state.game5Correct * 10 + state.game5Correct * 2;
+                        // disable
+                        optionsEl.querySelectorAll('.option-btn').forEach(b => b.classList.add('disabled'));
+                        // next question after short delay
+                        setTimeout(() => {
+                            if (active) renderQuestion();
+                        }, 500);
+                    });
+                });
+            }
+
+            function startGame() {
+                if (active) return;
+                active = true;
+                state.game5Active = true;
+                state.game5Remaining = 60;
+                state.game5Correct = 0;
+                state.game5Wrong = 0;
+                state.game5Total = 0;
+                cEl.textContent = '۰';
+                wEl.textContent = '۰';
+                sEl.textContent = '۰';
+                statsEl.classList.remove('hidden');
+                startBtn.textContent = '⏳ در حال مسابقه...';
+                startBtn.disabled = true;
+                timerEl.textContent = '⏱ ۶۰';
+
+                renderQuestion();
+
+                timerInterval = setInterval(() => {
+                    state.game5Remaining--;
+                    timerEl.textContent = '⏱ ' + state.game5Remaining;
+                    if (state.game5Remaining <= 10) {
+                        timerEl.style.color = '#d45a2e';
+                        timerEl.style.animation = 'shake 0.3s ease';
+                        setTimeout(() => timerEl.style.animation = '', 300);
+                    }
+                    if (state.game5Remaining <= 0) {
+                        endGame();
+                    }
+                }, 1000);
+            }
+
+            function endGame() {
+                active = false;
+                state.game5Active = false;
+                clearInterval(timerInterval);
+                timerInterval = null;
+                startBtn.textContent = '🔁 دوباره مسابقه';
+                startBtn.disabled = false;
+                timerEl.textContent = '⏱ ۰';
+                questionEl.innerHTML = `
+                    <span class="q-label">🏁 مسابقه تمام شد!</span>
+                    نتیجه: ${state.game5Correct} درست - ${state.game5Wrong} غلط
+                `;
+                optionsEl.innerHTML = '';
+                // update best score
+                const total = state.game5Correct * 10 + state.game5Correct * 2;
+                if (total > state.bestScore) {
+                    state.bestScore = total;
+                    showFeedback('🎉 رکورد جدید! 🏆', 'success', 1500);
+                }
+                // progress
+                const p = getProgress(qNum);
+                setProgress(qNum, Math.min(100, p + 5));
+                saveState();
+                updateAllUI();
+                // show stats final
+                cEl.textContent = state.game5Correct;
+                wEl.textContent = state.game5Wrong;
+                sEl.textContent = state.game5Correct * 10 + state.game5Correct * 2;
+                // star bonus
+                if (state.game5Correct >= 10) {
+                    addPoints(5);
+                    showFeedback('⭐ ۵ امتیاز جایزه!', 'success', 1200);
+                }
+            }
+
+            startBtn.addEventListener('click', startGame);
+
+            // reload button
+            container.querySelector('[data-subscreen="game5"]')?.addEventListener('click', function() {
+                stopGame5Timer();
+                renderNumberSubScreen('game5');
+            });
+        }
+
+        function stopGame5Timer() {
+            if (state.game5Timer) {
+                clearInterval(state.game5Timer);
+                state.game5Timer = null;
+            }
+            state.game5Active = false;
+        }
+
+        // ============================================================
+        //  FINAL GAME
+        // ============================================================
+        function initFinalGame() {
+            const container = document.getElementById('finalContent');
+            if (!container) return;
+
+            // generate 20+ questions
+            const questions = [];
+            for (let i = 0; i < 25; i++) {
+                const num = ALL_NUMBERS[rand(0, 2)];
+                const table = getMultiplications(num);
+                const idx = rand(0, table.length - 1);
+                const multiplier = idx + 1;
+                const correct = table[idx];
+                let dists = [];
+                const pool = [];
+                for (let n of ALL_NUMBERS) {
+                    pool.push(...getMultiplications(n));
+                }
+                const sp = shuffle([...pool]);
+                for (let v of sp) {
+                    if (v !== correct && !dists.includes(v)) {
+                        dists.push(v);
+                        if (dists.length >= 3) break;
+                    }
+                }
+                while (dists.length < 3) {
+                    const alt = correct + rand(-6, 6);
+                    if (alt > 0 && alt !== correct && !dists.includes(alt)) dists.push(alt);
+                }
+                questions.push({
+                    num,
+                    multiplier,
+                    correct,
+                    options: shuffle([correct, ...dists.slice(0, 3)])
+                });
+            }
+            state.finalQuestions = shuffle(questions);
+            state.finalIndex = 0;
+            state.finalCorrect = 0;
+            state.finalWrong = 0;
+            state.finalDone = false;
+
+            renderFinalQuestion(container);
+        }
+
+        function renderFinalQuestion(container) {
+            if (state.finalIndex >= state.finalQuestions.length) {
+                showFinalResult(container);
+                return;
+            }
+
+            const q = state.finalQuestions[state.finalIndex];
+            let html = `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <span style="font-weight:600;color:#8a7562;">سؤال ${state.finalIndex+1} از ${state.finalQuestions.length}</span>
+                    <span style="font-weight:700;color:#4a2c1b;">✅ ${state.finalCorrect}  ❌ ${state.finalWrong}</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:${(state.finalIndex/state.finalQuestions.length)*100}%;"></div>
+                </div>
+                <div class="question-box">
+                    <span class="q-label">⭐ قهرمان جدول ضرب</span>
+                    ${q.num} × ${q.multiplier} = ؟
+                </div>
+                <div class="options-grid" id="finalOptions">
+            `;
+            q.options.forEach(opt => {
+                html += `<button class="option-btn" data-value="${opt}" data-correct="${opt === q.correct}">${opt}</button>`;
+            });
+            html += `
+                </div>
+                <div style="text-align:center;margin-top:8px;font-size:0.9rem;color:#8a7562;">
+                    ⭐ امتیاز: ${state.points}
+                </div>
+            `;
+            container.innerHTML = html;
+
+            let answered = false;
+            const optContainer = container.querySelector('#finalOptions');
+            optContainer.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (answered) return;
+                    answered = true;
+                    const isCorrect = (this.dataset.correct === 'true');
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        state.finalCorrect++;
+                        addCorrect();
+                        addPoints(2);
+                        showFeedback('🌟 عالی!', 'success', 600);
+                    } else {
+                        this.classList.add('wrong');
+                        state.finalWrong++;
+                        addWrong();
+                        optContainer.querySelectorAll('.option-btn').forEach(b => {
+                            if (b.dataset.correct === 'true') b.classList.add('correct');
+                        });
+                        showFeedback('😊 ادامه بده!', 'error', 600);
+                    }
+                    optContainer.querySelectorAll('.option-btn').forEach(b => b.classList.add('disabled'));
+                    state.finalIndex++;
+                    setTimeout(() => {
+                        renderFinalQuestion(container);
+                    }, 700);
+                });
+            });
+        }
+
+        function showFinalResult(container) {
+            state.finalDone = true;
+            const total = state.finalCorrect + state.finalWrong;
+            const pct = total > 0 ? (state.finalCorrect / total) * 100 : 0;
+            let msg, emoji, sub;
+            if (pct >= 85) {
+                msg = '🏆 فوق‌العاده بود! تو قهرمان جدول ضرب هستی!';
+                emoji = '🏆';
+                sub = '🌟 تو واقعاً یک قهرمانی!';
+                addPoints(20);
+                state.stars += 3;
+                updateStarsAndLevel();
+            } else if (pct >= 60) {
+                msg = '⭐ آفرین! داری قهرمان ضرب می‌شی!';
+                emoji = '⭐';
+                sub = '💪 به تمرین ادامه بده!';
+                addPoints(10);
+                state.stars += 1;
+                updateStarsAndLevel();
+            } else {
+                msg = '🌱 شروع خیلی خوبی داشتی!';
+                emoji = '🌱';
+                sub = '📚 با تمرین بیشتر قهرمان می‌شی!';
+                addPoints(5);
+            }
+            saveState();
+            updateAllUI();
+
+            const html = `
+                <div class="final-result">
+                    <div class="big-emoji">${emoji}</div>
+                    <div class="msg">${msg}</div>
+                    <div class="sub-msg">${sub}</div>
+                    <div style="display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap;">
+                        <div><span style="font-weight:700;">✅ درست:</span> ${state.finalCorrect}</div>
+                        <div><span style="font-weight:700;">❌ غلط:</span> ${state.finalWrong}</div>
+                        <div><span style="font-weight:700;">⭐ ستاره:</span> ${state.stars}</div>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <button class="btn btn-gold" onclick="goToFinal()">🔄 دوباره بازی نهایی</button>
+                        <button class="btn btn-back" onclick="showScreen('screenHome')" style="margin-right:8px;">🏠 صفحه اصلی</button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        //  EVENT BINDINGS
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadState();
+            updateAllUI();
+
+            // Home cards
+            document.querySelectorAll('.home-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const num = this.dataset.number;
+                    if (num === 'final') {
+                        goToFinal();
+                    } else {
+                        goToNumberMenu(parseInt(num));
+                    }
+                });
+            });
+
+            // Back buttons (delegated)
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('[data-screen]');
+                if (btn) {
+                    const screen = btn.dataset.screen;
+                    if (screen === 'home') {
+                        showScreen('screenHome');
+                    }
+                }
+            });
+
+            // Number menu sub-screen buttons (delegated)
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('[data-subscreen]');
+                if (btn && btn.closest('#screenNumberMenu')) {
+                    const subscreen = btn.dataset.subscreen;
+                    renderNumberSubScreen(subscreen);
+                }
+            });
+
+            // fix for back buttons inside number menu that have data-num
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('[data-num][data-subscreen]');
+                if (btn && btn.closest('#screenNumberMenu')) {
+                    // handled by the button's own click
+                }
+            });
+
+            // Ensure final game can be re-triggered
+            window.goToFinal = goToFinal;
+            window.goToNumberMenu = goToNumberMenu;
+            window.showScreen = showScreen;
+            window.renderNumberSubScreen = renderNumberSubScreen;
+            window.initFinalGame = initFinalGame;
+
+            // show home by default
+            showScreen('screenHome');
+        });
+
+        // ============================================================
+        //  KEYBOARD / ACCESSIBILITY
+        // ============================================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const activeScreen = document.querySelector('.screen.active');
+                if (activeScreen && activeScreen.id !== 'screenHome') {
+                    showScreen('screenHome');
+                }
+            }
+        });
+
+        console.log('🚀 ماجراجویی در سرزمین ضرب بارگذاری شد!');
+        console.log('🌟 برای یادگیری ضرب‌های ۷، ۸ و ۹ آماده‌ای؟');
+    </script>
+
+</body>
+</html>
